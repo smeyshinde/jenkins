@@ -1,0 +1,32 @@
+//pull
+//build
+//test
+//deploy
+
+pipeline {
+    agent {
+        label "webserver"
+    }
+    stages {
+        stage('Pull') {
+            steps {
+                git branch: 'main', url: 'https://github.com/smeyshinde/studentapp-ui.git'
+            }
+        }
+        stage('Build') {
+            steps {
+                sh 'echo "this is build stage"' 
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'echo "this is Test stage"'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'echo "this is Deploy stage"'
+            }
+        }
+    }
+}
