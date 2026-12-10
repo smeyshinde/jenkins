@@ -15,17 +15,27 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'echo "this is build stage"' 
+                sh '''mvn package
+                echo "this is build stage"''' 
             }
         }
         stage('Test') {
             steps {
-                sh 'echo "this is Test stage"'
+                sh '''mvn clean verify sonar:sonar \\
+                -Dsonar.projectKey=webserver \\
+                -Dsonar.host.url=http://13.201.28.167:9000 \\
+                -Dsonar.login=sqp_d593256344577fa8cbedc4928906051a406e5e01
+                echo "this is seurity stage"'''
             }
         }
         stage('Deploy') {
             steps {
-                sh 'echo "this is Deploy stage"'
+                sh '''sudo curl -O https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.125/bin/apache-tomcat-9.0.125.zip
+                sudo mv apache-tomcat-9.0.125.zip /opt/
+                sudo unzip  /opt/apache-tomcat-9.0.125.zip -d /opt/
+                sudo rm -rf /opt/apache-tomcat-9.0.125.zip 
+                sudo mv /home/ubuntu/workspace/webserver/target/studentapp-2.2-SNAPSHOT.war /opt/apache-tomcat-9.0.125/webapps/student.war
+                sudo bash /opt/apache-tomcat-9.0.125/bin/catalina.sh start'''
             }
         }
     }
